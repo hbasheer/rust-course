@@ -1,0 +1,7 @@
+sha256(hello) = 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824
+same in two parts: true
+hmac verifies (constant time): true
+stored hash starts with: $argon2id
+right password: true
+wrong password: false
+dice in range: true

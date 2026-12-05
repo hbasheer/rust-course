@@ -1,0 +1,22 @@
+/_health GET                                       /_health
+/_ping GET                                         /_ping
+/_readiness GET                                    /_readiness
+/api
+   ├─ /auth
+   │  ├─ /current GET                              /api/auth/current
+   │  ├─ /forgot POST                              /api/auth/forgot
+   │  ├─ /login POST                               /api/auth/login
+   │  ├─ /magic-link
+   │  │  ├─ POST                                   /api/auth/magic-link
+   │  │  └─ /{token} GET                           /api/auth/magic-link/{token}
+   │  ├─ /register POST                            /api/auth/register
+   │  ├─ /resend-verification-mail POST            /api/auth/resend-verification-mail
+   │  ├─ /reset POST                               /api/auth/reset
+   │  └─ /verify/{token} GET                       /api/auth/verify/{token}
+   └─ /posts
+      ├─ GET                                       /api/posts
+      ├─ POST                                      /api/posts
+      └─ /{id}
+         ├─ GET                                    /api/posts/{id}
+         ├─ PUT                                    /api/posts/{id}
+         └─ DELETE                                 /api/posts/{id}

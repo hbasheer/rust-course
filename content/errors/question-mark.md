@@ -19,7 +19,7 @@ summary: Passing errors up the call stack, converting them, and a main that retu
 | Accept any error type | return `Result<T, Box<dyn std::error::Error>>` |
 | Use `?` in `main` | `fn main() -> Result<(), Box<dyn Error>>` |
 | Use `?` in tests | `#[test] fn t() -> Result<(), Box<dyn Error>> { ..; Ok(()) }` |
-| Add context in apps | `anyhow`'s `.context("..")?` |
+| Add context in apps | `anyhow`'s `.context("..")?`, see [anyhow and thiserror](#/anyhow-thiserror) |
 
 ## ? with Result and Option
 

@@ -1,0 +1,3 @@
+Cli { verbose: false, db: "shop.db", command: Add { name: "tea", qty: 3 } }
+Cli { verbose: true, db: "test.db", command: List { format: Json } }
+error: the following required arguments were not provided:

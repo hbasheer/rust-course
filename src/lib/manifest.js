@@ -9,7 +9,8 @@ function entryErrors(e, { exists, playgroundCrates }) {
   if (e.level === 'fail' && !e.errorCode) errors.push('fail example needs errorCode');
   if (!/^[\w-]+$/.test(e.id)) errors.push('id may only contain letters, digits, _ and -');
   if (e.level === 'run' && !e.expect) errors.push('run example needs expect');
-  if (e.runner === 'sandbox' && !e.file.startsWith(`sandbox/${e.id}/`)) errors.push(`sandbox example must live in sandbox/${e.id}/`);
+  const folder = e.crate ?? e.id;
+  if (e.runner === 'sandbox' && !e.file.startsWith(`sandbox/${folder}/`)) errors.push(`sandbox example must live in sandbox/${folder}/`);
   if (e.runner === 'playground') {
     for (const c of e.crates ?? []) {
       if (!playgroundCrates.has(c)) errors.push(`crate ${c} is not on the Playground, use runner sandbox`);

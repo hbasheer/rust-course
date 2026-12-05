@@ -39,13 +39,13 @@ Examples that need a server or a database run in a local Docker sandbox instead:
 
 | Command | What it does |
 |---|---|
-| `./rsx start` | builds the images the first time and starts `rsx-sandbox` |
-| `./rsx run <id>` | copies `examples/sandbox/<id>` to `/work/<id>` and runs it; arguments after `--` go to the program |
+| `./rsx start` | builds the images the first time and starts `rsx-sandbox` and `rsx-postgres` |
+| `./rsx run <name>` | copies `examples/sandbox/<name>` to `/work/<name>` and runs it; arguments after `--` go to the program |
 | `./rsx shell` | a bash shell in `/work` |
 | `./rsx status` | running, stopped or not created |
 | `./rsx stop` | stops the sandbox and keeps its files |
 | `./rsx remove` | deletes everything the sandbox created |
 
-The sandbox creates only objects named `rsx-` and labelled `rsx.managed=true`: the images `rsx-rust:1.100.0` (`rust:1.100.0` plus clippy and rustfmt) and `rsx-sandbox`, the container `rsx-sandbox`, the network `rsx-net` and the volume `rsx-cargo-cache`. `remove` deletes only those and leaves `rust:1.100.0` in place. Ports 4650 to 4659 are published on `127.0.0.1` only, so a server in the sandbox opens at `http://127.0.0.1:4650`.
+The sandbox creates only objects named `rsx-` and labelled `rsx.managed=true`: the images `rsx-rust:1.100.0` (`rust:1.100.0` plus clippy and rustfmt) and `rsx-sandbox`, the containers `rsx-sandbox` and `rsx-postgres` (from the public `postgres:17-alpine` image), the network `rsx-net` and the volume `rsx-cargo-cache`. `remove` deletes only those and leaves the public images `rust:1.100.0` and `postgres:17-alpine` in place. Crates whose `Cargo.toml` mentions Postgres get `DATABASE_URL` pointing at `rsx-postgres`. Ports 4650 to 4659 are published on `127.0.0.1` only, so a server in the sandbox opens at `http://127.0.0.1:4650`.
 
-Try it with `./rsx run hello-server`, or `./rsx run hello-server -- --serve` and then `curl 127.0.0.1:4650`.
+Try it with `./rsx run hello-server`, or `./rsx run axum-app -- --serve` and then `curl 127.0.0.1:4651/todos`. The web framework apps listen on 4651 (axum), 4652 (actix-web) and 4653 (Rocket) with `--serve`.

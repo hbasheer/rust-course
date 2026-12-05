@@ -72,3 +72,15 @@ test('a malformed directive fails the build instead of showing raw text', () => 
   expect(() => renderPage(fixture.replace('{{example hello}}', '{{ example hello }}'), options)).toThrow('malformed example directive in Fixture page: {{ example hello }}');
   expect(() => renderPage(fixture.replace('{{example hello}}', '{{example hello}}\nmore text'), options)).toThrow('malformed example directive in Fixture page');
 });
+
+test('a sandbox example in a shared crate shows the crate in the rsx command', () => {
+  manifest[0].runner = 'sandbox';
+  manifest[0].crate = 'web-app';
+  try {
+    render();
+    expect(document.querySelector('figure.ex[data-level="run"] .sandbox code').textContent).toBe('./rsx run web-app');
+  } finally {
+    manifest[0].runner = 'playground';
+    delete manifest[0].crate;
+  }
+});

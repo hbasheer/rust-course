@@ -1,0 +1,5 @@
+GET / -> 200 hello from rocket
+GET /hello/ana -> 200 {"name":"ana","visits":1}
+GET /hello/bo?loud=true -> 200 {"name":"BO","visits":2}
+GET /nope -> 404 (Rocket's default HTML error page)
+POST /echo -> 201 {"name":"cy","visits":0}

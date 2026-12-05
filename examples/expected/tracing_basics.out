@@ -1,0 +1,6 @@
+ INFO server starting
+ INFO listening port=8080 workers=4
+DEBUG login{name="ana"}: checking password len=7
+DEBUG login{name="bo"}: checking password len=6
+ WARN login{name="bo"}: wrong password
+ERROR request{id=42}: upstream unavailable code=503

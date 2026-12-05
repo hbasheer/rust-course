@@ -1,0 +1,4 @@
+oneshot: computed
+broadcast: deploy started / deploy started
+watch: v3
+semaphore results: [0, 10, 20, 30], permits free: 2

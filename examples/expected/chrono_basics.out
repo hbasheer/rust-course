@@ -1,0 +1,9 @@
+rfc3339: 2026-03-14T09:30:00+00:00
+formatted: 2026-03-14 09:30
+weekday: Sat, day of year: 73
+30 days and 2 hours later: 2026-04-13 11:30:00 UTC
+difference in hours: 722
+parsed with offset: 2026-12-31 23:59:00 +03:00, in UTC: 2026-12-31 20:59:00 UTC
+naive date: 2026-12-06, is saturday: false
+unix timestamp: 1773480600
+back from timestamp: 2027-01-15 08:00:00 UTC

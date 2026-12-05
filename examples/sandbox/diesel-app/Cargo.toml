@@ -1,0 +1,9 @@
+[package]
+name = "diesel-app"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+diesel = { version = "=2.4.1", features = ["sqlite", "returning_clauses_for_sqlite_3_35"] }
+libsqlite3-sys = { version = ">=0.17", features = ["bundled"] } # compile SQLite in, no system library needed

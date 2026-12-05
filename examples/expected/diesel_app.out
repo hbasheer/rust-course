@@ -1,0 +1,4 @@
+created Post { id: 1, title: "Hello Diesel", published: true, views: 0 }
+1 Hello Diesel views=10 published=true
+3 Second post views=10 published=true
+titles with 'post': ["Second post"], drafts before delete: 1

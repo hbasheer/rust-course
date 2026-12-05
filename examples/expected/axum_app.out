@@ -1,0 +1,6 @@
+GET / -> 200 todo api
+POST /todos -> 201 {"id":1,"title":"write docs","done":false}
+POST /todos -> 422 {"error":"title must not be empty"}
+GET /todos/1 -> 200 {"id":1,"title":"write docs","done":false}
+GET /todos/9 -> 404 {"error":"todo 9 not found"}
+GET /todos?done=false -> 200 [{"id":1,"title":"write docs","done":false}]

@@ -7,7 +7,7 @@ import { validateManifest } from './src/lib/manifest.js';
 
 const ID = 'virtual:pages';
 const RESOLVED = `\0${ID}`;
-const LANGS = ['rust', 'toml', 'bash', 'sh', 'text', 'json'];
+const LANGS = ['rust', 'toml', 'bash', 'sh', 'text', 'json', 'sql', 'yaml'];
 
 export async function buildPages(root) {
   const read = (p) => readFileSync(resolve(root, p), 'utf8');

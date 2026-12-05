@@ -1,0 +1,10 @@
+<h1>Hello, Ana!</h1>
+<ul>
+  <li>Tea: 4.50</li>
+  <li>Cup: 12.99</li>
+</ul>
+<p>&#60;script&#62;alert(1)&#60;/script&#62;</p>
+---
+<h1>Hello, Bo!</h1>
+<p>Your cart is empty.</p>
+<p>free shipping</p>

@@ -8,6 +8,9 @@ SANDBOX_IMAGE="rsx-sandbox"
 RUST_IMAGE="rsx-rust:1.100.0"
 NETWORK="rsx-net"
 VOLUME="rsx-cargo-cache"
+PG_CONTAINER="rsx-postgres"
+PG_IMAGE="postgres:17-alpine"
+DATABASE_URL="postgres://postgres:rsx@rsx-postgres:5432/postgres"
 
 exists_container() { docker container inspect "$CONTAINER" >/dev/null 2>&1; }
 running() { [ "$(docker container inspect -f '{{.State.Running}}' "$CONTAINER" 2>/dev/null)" = "true" ]; }
@@ -17,9 +20,9 @@ usage() {
   cat <<'EOF'
 Usage: ./rsx <command>
 
-  start            build (first time) and start the sandbox
+  start            build (first time) and start the sandbox and its Postgres
   shell            open a bash shell inside the sandbox
-  run <id> [-- args]  copy example <id> to /work/<id> and run it
+  run <name> [-- args] copy example crate <name> to /work/<name> and run it
   status           say whether the sandbox is running
   stop             stop the sandbox, keeping everything inside
   remove           delete the sandbox container, network, volume and images
@@ -40,6 +43,11 @@ cmd_start() {
   build_images
   docker network inspect "$NETWORK" >/dev/null 2>&1 || docker network create --label "$LABEL" "$NETWORK" >/dev/null
   docker volume inspect "$VOLUME" >/dev/null 2>&1 || docker volume create --label "$LABEL" "$VOLUME" >/dev/null
+  if docker container inspect "$PG_CONTAINER" >/dev/null 2>&1; then
+    docker start "$PG_CONTAINER" >/dev/null
+  else
+    docker run -d --name "$PG_CONTAINER" --label "$LABEL" --network "$NETWORK" -e POSTGRES_PASSWORD=rsx "$PG_IMAGE" >/dev/null
+  fi
   if exists_container; then
     docker start "$CONTAINER" >/dev/null
   else
@@ -72,7 +80,9 @@ cmd_run() {
   fi
   local tty=()
   [ -t 0 ] && [ -t 1 ] && tty=(-it)
-  docker exec ${tty[@]+"${tty[@]}"} -w "/work/$id" "$CONTAINER" cargo run -q -- "$@"
+  local env=()
+  grep -qi postgres "$ROOT/examples/sandbox/$id/Cargo.toml" && env=(-e "DATABASE_URL=$DATABASE_URL")
+  docker exec ${tty[@]+"${tty[@]}"} ${env[@]+"${env[@]}"} -w "/work/$id" "$CONTAINER" cargo run -q -- "$@"
 }
 
 cmd_status() {
@@ -82,19 +92,20 @@ cmd_status() {
 }
 
 cmd_stop() {
-  if running; then docker stop "$CONTAINER" >/dev/null; echo "Stopped. Everything inside is kept."
+  if running; then docker stop "$CONTAINER" "$PG_CONTAINER" >/dev/null 2>&1; echo "Stopped. Everything inside is kept."
   else echo "The sandbox is not running."; fi
 }
 
 cmd_remove() {
   local removed=0
   if exists_container; then docker rm -f "$CONTAINER" >/dev/null; removed=1; fi
+  if docker container inspect "$PG_CONTAINER" >/dev/null 2>&1; then docker rm -f "$PG_CONTAINER" >/dev/null; removed=1; fi
   if docker network inspect "$NETWORK" >/dev/null 2>&1; then docker network rm "$NETWORK" >/dev/null; removed=1; fi
   if docker volume inspect "$VOLUME" >/dev/null 2>&1; then docker volume rm "$VOLUME" >/dev/null; removed=1; fi
   for image in "$SANDBOX_IMAGE" "$RUST_IMAGE"; do
     if docker image inspect "$image" >/dev/null 2>&1; then docker image rm "$image" >/dev/null; removed=1; fi
   done
-  if [ "$removed" = 1 ]; then echo "Removed the sandbox. The base image rust:1.100.0 is left in place."
+  if [ "$removed" = 1 ]; then echo "Removed the sandbox. The public images rust:1.100.0 and $PG_IMAGE are left in place."
   else echo "Nothing to remove."; fi
 }
 

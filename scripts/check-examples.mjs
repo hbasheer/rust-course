@@ -35,6 +35,20 @@ function ensureToolchain() {
 const sandboxCrate = (e) => (e.file.startsWith('sandbox/') ? e.file.split('/').slice(0, 2).join('/') : null);
 const sh = (s) => `'${s.replace(/'/g, `'\\''`)}'`;
 
+const crateName = (e) => sandboxCrate(e).split('/')[1];
+
+function sandboxCrates(entries) {
+  const crates = new Map();
+  for (const e of entries.filter((x) => sandboxCrate(x) && x.level !== 'unchecked')) {
+    const c = crates.get(sandboxCrate(e)) ?? { dir: sandboxCrate(e), name: crateName(e), target: null, tests: false, postgres: false };
+    c.target ??= e.target ?? null;
+    c.tests ||= Boolean(e.tests);
+    c.postgres ||= Boolean(e.postgres);
+    crates.set(c.dir, c);
+  }
+  return [...crates.values()];
+}
+
 function innerScript(entries) {
   const lines = [
     'set -u',
@@ -45,16 +59,25 @@ function innerScript(entries) {
     'cargo test -q > /out/test.log 2>&1; echo $? > /out/test.code',
     'cargo build -q > /out/build.log 2>&1; echo $? > /out/build.code',
   ];
+  for (const c of sandboxCrates(entries)) {
+    const target = c.target ? ` --target ${c.target}` : '';
+    const what = c.target ? ' --lib' : ' --all-targets';
+    const env = c.postgres ? '' : 'env -u DATABASE_URL ';
+    const tests = c.tests ? ` && ${env}cargo test -q` : '';
+    lines.push(`(cd ${sh(c.dir)} && ${env}cargo clippy -q${what}${target} -- -D warnings && ${env}cargo build -q${target}${tests}) > /out/crate-${c.name}.log 2>&1; echo $? > /out/crate-${c.name}.code`);
+  }
   for (const e of entries) {
     const out = `/out/${e.id}`;
     const crate = sandboxCrate(e);
     if (e.level === 'fail') {
       lines.push(`rustc --edition 2024 --error-format=json --emit=metadata -o /tmp/${e.id}.rmeta ${sh(e.file)} 2> ${out}.json; echo $? > ${out}.code`);
-    } else if (crate) {
-      const cmd = e.level === 'run' ? 'run -q' : 'build -q';
-      lines.push(`(cd ${sh(crate)} && cargo clippy -q -- -D warnings && cargo ${cmd}) > ${out}.stdout 2> ${out}.stderr; echo $? > ${out}.code`);
-    } else if (e.level === 'run') {
-      lines.push(`/cache/target/debug/${basename(e.file, '.rs')} > ${out}.stdout 2> ${out}.stderr; echo $? > ${out}.code`);
+    } else if (crate && e.level === 'run') {
+      const bin = e.bin ? ` --bin ${sh(e.bin)}` : '';
+      const args = e.args?.length ? ` -- ${e.args.map(sh).join(' ')}` : '';
+      const env = e.postgres ? '' : 'env -u DATABASE_URL ';
+      lines.push(`(cd ${sh(crate)} && ${env}timeout 300 cargo run -q${bin}${args}) > ${out}.stdout 2> ${out}.stderr; echo $? > ${out}.code`);
+    } else if (!crate && e.level === 'run') {
+      lines.push(`timeout 120 /cache/target/debug/${basename(e.file, '.rs')} > ${out}.stdout 2> ${out}.stderr; echo $? > ${out}.code`);
     }
   }
   lines.push(`chown -R ${process.getuid()}:${process.getgid()} /out`);
@@ -74,10 +97,14 @@ function judge(e, read) {
     const verdict = judgeErrorCodes(e.errorCode, codes);
     return verdict.ok ? {} : { error: verdict.message };
   }
-  if (!sandboxCrate(e) && read('build.code', '1').trim() !== '0') return { error: 'not run, because cargo build failed' };
-  if (e.level === 'compile' && !sandboxCrate(e)) return {};
+  if (sandboxCrate(e)) {
+    if (read(`crate-${crateName(e)}.code`, '1').trim() !== '0') return { error: `crate ${crateName(e)} failed to lint or build\n${read(`crate-${crateName(e)}.log`, '').trim()}` };
+    if (e.level === 'compile') return {};
+  } else {
+    if (read('build.code', '1').trim() !== '0') return { error: 'not run, because cargo build failed' };
+    if (e.level === 'compile') return {};
+  }
   if (code !== 0) return { error: `exited ${code}\n${read(`${e.id}.stderr`, '').trim()}` };
-  if (e.level === 'compile') return {};
   const expectPath = e.expect && join(root, 'examples', e.expect);
   const expected = expectPath && existsSync(expectPath) ? readFileSync(expectPath, 'utf8') : '';
   if (WRITE_MISSING && expectPath && !expected.trim()) {
@@ -88,11 +115,31 @@ function judge(e, read) {
   return result.ok ? {} : { error: result.diff };
 }
 
+const PG = { container: 'rsx-postgres', image: 'postgres:17-alpine', network: 'rsx-net', url: 'postgres://postgres:rsx@rsx-postgres:5432/postgres' };
+
+function ensurePostgres() {
+  if (docker(['network', 'inspect', PG.network]).status !== 0) execFileSync('docker', ['network', 'create', '--label', LABEL, PG.network], { stdio: 'ignore' });
+  const running = docker(['container', 'inspect', '-f', '{{.State.Running}}', PG.container]);
+  if (running.status !== 0) {
+    execFileSync('docker', ['run', '-d', '--name', PG.container, '--label', LABEL, '--network', PG.network, '-e', 'POSTGRES_PASSWORD=rsx', PG.image], { stdio: 'ignore' });
+  } else if (running.stdout.trim() !== 'true') {
+    execFileSync('docker', ['start', PG.container], { stdio: 'ignore' });
+  }
+  for (let i = 0; i < 60; i++) {
+    if (docker(['exec', PG.container, 'pg_isready', '-U', 'postgres']).status === 0) return;
+    execFileSync('sleep', ['1']);
+  }
+  throw new Error('rsx-postgres did not become ready within 60 seconds');
+}
+
 ensureToolchain();
+const needsPostgres = manifest.some((e) => e.postgres && e.level !== 'unchecked');
+if (needsPostgres) ensurePostgres();
 const out = mkdtempSync(join(tmpdir(), 'rsx-check-'));
 writeFileSync(join(out, 'run.sh'), innerScript(manifest));
 const run = docker([
   'run', '--rm', '--label', LABEL,
+  ...(needsPostgres ? ['--network', PG.network, '-e', `DATABASE_URL=${PG.url}`] : []),
   '-v', `${join(root, 'examples')}:/course/examples:ro`,
   '-v', `${VOLUME}:/cache`,
   '-v', `${out}:/out`,

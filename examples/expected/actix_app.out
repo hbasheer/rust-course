@@ -1,0 +1,4 @@
+GET / -> 200 notes api
+POST /notes -> 201 {"id":1,"text":"buy tea"}
+GET /notes/1 -> 200 {"id":1,"text":"buy tea"}
+GET /notes/7 -> 404 note 7 not found

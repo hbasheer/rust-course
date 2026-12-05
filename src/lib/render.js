@@ -5,6 +5,9 @@ import { playgroundUrl } from './playground.js';
 const BADGES = { run: 'run and checked', compile: 'compiles', unchecked: 'not checked' };
 const DIRECTIVE = /<p>\{\{example ([\w-]+)\}\}<\/p>\n?/g;
 
+const LANGUAGES = { rs: 'rust', sql: 'sql', toml: 'toml', yaml: 'yaml' };
+const languageOf = (file) => LANGUAGES[file.split('.').pop()] ?? 'text';
+
 const escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export const slugify = (text) => text.toLowerCase().replace(/[`'"]/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
@@ -29,7 +32,7 @@ function exampleHtml(entry, { readExample, readOutput, highlight }) {
   const badge = entry.level === 'fail' ? `compiler error ${entry.errorCode}` : BADGES[entry.level];
   const action = entry.runner === 'playground'
     ? `<a class="run" href="${escapeHtml(playgroundUrl(source))}" target="_blank" rel="noopener">Run</a>`
-    : entry.runner === 'sandbox' ? `<span class="sandbox">Run in the sandbox: <code>./rsx run ${entry.id}</code></span>` : '';
+    : entry.runner === 'sandbox' ? `<span class="sandbox">Run in the sandbox: <code>./rsx run ${entry.crate ?? entry.id}</code></span>` : '';
   let result = '';
   if (entry.level === 'run') {
     const label = entry.sample ? 'sample output' : 'output';
@@ -38,7 +41,7 @@ function exampleHtml(entry, { readExample, readOutput, highlight }) {
   }
   return `<figure class="ex" data-level="${entry.level}" data-id="${entry.id}">
 <div class="ex-bar"><span class="badge">${badge}</span><span class="ex-actions">${action}<button type="button" class="copy">Copy</button></span></div>
-<div class="code">${highlight(source.replace(/\n$/, ''), 'rust')}</div>
+<div class="code">${highlight(source.replace(/\n$/, ''), languageOf(entry.file))}</div>
 <template class="source">${escapeHtml(source)}</template>
 ${result}</figure>\n`;
 }

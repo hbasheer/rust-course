@@ -1,0 +1,8 @@
+[package]
+name = "leptos-app"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+leptos = { version = "=0.8.23", features = ["ssr"] }

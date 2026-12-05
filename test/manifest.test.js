@@ -38,3 +38,9 @@ test('a sandbox example lives in sandbox/<id>/ so ./rsx run <id> finds it', () =
 test('ids use only letters, digits, _ and -', () => {
   expect(check([{ id: 'a.b', file: 'f.rs', level: 'run', runner: 'playground', crates: [], expect: 'x.out' }])).toEqual(['a.b: id may only contain letters, digits, _ and -']);
 });
+
+test('several sandbox examples can share one crate folder named by crate', () => {
+  const base = { level: 'compile', runner: 'sandbox', crates: [] };
+  expect(check([{ ...base, id: 'loco_routes', crate: 'loco-app', file: 'sandbox/loco-app/src/app.rs' }])).toEqual([]);
+  expect(check([{ ...base, id: 'loco_routes', crate: 'loco-app', file: 'sandbox/other/src/app.rs' }])).toEqual(['loco_routes: sandbox example must live in sandbox/loco-app/']);
+});

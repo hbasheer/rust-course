@@ -1,0 +1,9 @@
+[package]
+name = "sqlx-pg"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+sqlx = { version = "=0.9.1", default-features = false, features = ["runtime-tokio", "postgres", "macros"] }
+tokio = { version = "=1.54.1", features = ["full"] }

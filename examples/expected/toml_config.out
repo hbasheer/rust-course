@@ -1,0 +1,14 @@
+shop on port 8080, debug false, db sqlite://shop.db (5 connections)
+admins: ["ana", "bo"]
+--- serialized ---
+name = "shop"
+port = 8080
+debug = false
+admins = ["ana", "bo"]
+
+[database]
+url = "sqlite://shop.db"
+max_connections = 5
+
+error: invalid type: string "eighty", expected u16
+untyped port: 8080

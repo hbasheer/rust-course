@@ -31,6 +31,6 @@ test('the real pages do not index highlighter markup', async () => {
   const { buildPages } = await import('../vite-plugin-pages.js');
   const { pages: real } = await buildPages(process.cwd());
   const index = buildSearchIndex(real);
-  for (const noise of ['span', 'style', 'shiki', 'class']) expect(search(index, noise)).toEqual([]);
+  for (const noise of ['shiki', 'd73a49', 'f97583', '6f42c1']) expect(search(index, noise)).toEqual([]); // class name and theme colours from the highlighter
   expect(search(index, 'char_indices').map((r) => r.slug)).toEqual(['strings']);
 });

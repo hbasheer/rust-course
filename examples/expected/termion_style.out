@@ -1,0 +1,3 @@
+ok:   "\u{1b}[1m\u{1b}[38;5;2mOK\u{1b}[39m\u{1b}[m"
+fail: "\u{1b}[38;5;1mFAIL\u{1b}[39m"
+size known: true

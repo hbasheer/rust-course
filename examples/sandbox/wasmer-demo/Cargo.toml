@@ -1,0 +1,8 @@
+[package]
+name = "wasmer-demo"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+wasmer = "=7.6.0"

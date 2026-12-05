@@ -1,0 +1,6 @@
+User { id: 7, user_name: "ana", is_admin: false, nickname: None, email: "ana@example.com", session: None }
+{"id":7,"userName":"ana","isAdmin":false,"e-mail":"ana@example.com"}
+session skipped: true
+[{"type":"signed_up","user_id":7},{"type":"paid","user_id":7,"cents":1299},{"type":"logged_out"}]
+[Paid { user_id: 1, cents: 5 }]
+error: invalid type: string "seven", expected u64 at line 1 column 14

@@ -6,7 +6,7 @@ roadmap: [Custom Error Types and Traits]
 summary: An error enum, Display, the Error trait, source chains and From for ?.
 ---
 
-A library usually defines one error enum with a variant per failure, implements `Display` for the message and `std::error::Error` so it works with other error tools, and implements `From` for the errors it wraps so `?` converts them. The `thiserror` crate writes all of that from attributes.
+A library usually defines one error enum with a variant per failure, implements `Display` for the message and `std::error::Error` so it works with other error tools, and implements `From` for the errors it wraps so `?` converts them. The `thiserror` crate writes all of that from attributes, see [anyhow and thiserror](#/anyhow-thiserror).
 
 ## Cheat sheet
 

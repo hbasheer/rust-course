@@ -1,0 +1,1 @@
+<!DOCTYPE html><html lang="en"><head><title>Shop</title></head><body><h1 id="title">Today's products</h1><ul class="products"><li class="">Tea (3 left)</li><li class="item">Cup (sold out)</li></ul><p>User input is escaped: &lt;b&gt;bold&lt;/b&gt;</p><p><em>trusted HTML is not</em></p></body></html>

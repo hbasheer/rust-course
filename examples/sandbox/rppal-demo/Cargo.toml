@@ -1,0 +1,8 @@
+[package]
+name = "rppal-demo"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+rppal = "=0.22.1"

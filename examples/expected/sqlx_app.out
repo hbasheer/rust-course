@@ -1,0 +1,5 @@
+created ana with id 1
+duplicate email rejected: unique violation = true
+1 Ana <ana@example.com> active=true
+2 Bo <bo@example.com> active=false
+user 99: None, active users: 1

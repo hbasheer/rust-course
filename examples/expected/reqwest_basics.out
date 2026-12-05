@@ -1,0 +1,4 @@
+GET  -> User { id: 1, name: "ana" } (id 1, name ana)
+POST -> 201 Created User { id: 2, name: "bo" }
+GET  -> 404 Not Found
+error_for_status: Some(404)
