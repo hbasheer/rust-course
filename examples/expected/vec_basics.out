@@ -1,0 +1,8 @@
+[10, 20, 30, 40] len=4 first=Some(10)
+v[1]=20 get(9)=None
+removed 10, popped Some(40), now [1, 20, 30]
+retain: [1, 20]
+sorted [3, 5, 8], binary_search 5: Ok(1)
+reversed [8, 5, 3], contains 3: true
+split_off: [8] [5, 3]
+empty: true

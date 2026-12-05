@@ -1,0 +1,7 @@
+bytes: 10
+chars: 5
+first char: Some('م')
+first two bytes: Some("م")
+first byte alone: None
+char م starts at byte 0
+char ر starts at byte 2

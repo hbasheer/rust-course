@@ -1,0 +1,6 @@
+[(0, 0), (0, 0), (1, 0), (1, 1), (2, 0), (2, 2)]
+worker got parse
+worker got build
+worker got test
+recv after senders gone: Err(RecvError)
+try_recv on empty: true

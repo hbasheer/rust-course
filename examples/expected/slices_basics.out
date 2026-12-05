@@ -1,0 +1,11 @@
+15
+60
+5
+[1, 2] [3, 4, 5]
+first=Some(1) last=Some(5)
+contains 4: true
+window [1, 2]
+window [2, 3]
+chunk [1, 2]
+chunk [3, 4]
+chunk [5]

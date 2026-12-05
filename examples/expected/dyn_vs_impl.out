@@ -1,0 +1,5 @@
+static: circle 3.14
+dynamic: square 9.00
+3 shapes, total area 7.93
+[0, 2, 4, 6, 8]
+&dyn Shape is 16 bytes, &Circle is 8

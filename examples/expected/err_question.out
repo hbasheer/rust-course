@@ -1,0 +1,6 @@
+Ok(5)
+Err(ParseIntError { kind: InvalidDigit })
+Some('R') None
+Err("PORT is not set")
+Err("PORT is not a number: invalid digit found in string")
+Ok(8080)

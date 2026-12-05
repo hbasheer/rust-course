@@ -1,0 +1,8 @@
+0.6666666666666666 0.1
+0.1 + 0.2 == 0.3: false
+close enough: true
+sqrt 1.414, round 3, floor 2
+nan.is_nan(): true, nan compared to itself: None
+!ok = false, ok && false = false
+ج is alphabetic: true, as u32: 1580
+'7' to digit: Some(7)

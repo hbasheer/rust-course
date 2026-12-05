@@ -1,0 +1,6 @@
+Some("ana") None
+unwrap_or: guest
+map: Some(3)
+is_some: true is_none: true
+found ana
+let-else gave bo

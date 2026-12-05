@@ -1,0 +1,9 @@
+len 0 cap 4
+len 4 cap 4
+len 5 cap >= 5: true
+after clear: len 0 cap >= 5: true
+after shrink: cap 0
+[("bo", 25), ("cy", 25), ("ana", 31)]
+[("ana", 31), ("bo", 25), ("cy", 25)]
+[[0, 0, 0], [0, 0, 0]]
+drained [("ana", 31), ("bo", 25)], left [("cy", 25)]

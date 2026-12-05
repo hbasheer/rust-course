@@ -1,0 +1,3 @@
+String: 24 bytes
+&str:   16 bytes
+empty with capacity 32: len 0 cap 32

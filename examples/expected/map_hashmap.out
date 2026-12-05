@@ -1,0 +1,7 @@
+apple: Some(3)
+kiwi: None
+has pear: true
+pear was Some(0)
+[("the", 3), ("and", 2), ("bat", 1), ("cat", 1), ("hat", 1)]
+len 2 sum of values 3
+apple now 13

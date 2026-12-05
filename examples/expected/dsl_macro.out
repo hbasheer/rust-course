@@ -1,0 +1,4 @@
+[Min("password", 8), Contains("email", '@'), Min("email", 5)]
+["password must be at least 8 characters"]
+["email must contain '@'"]
+[]

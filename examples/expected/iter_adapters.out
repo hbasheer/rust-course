@@ -1,0 +1,10 @@
+evens squared: [16, 4, 36]
+sum 31 max Some(9) min Some(1)
+count > 3: 4
+any > 8: true all positive: true
+find > 4: Some(5) position of 5: Some(4)
+first four product 12
+skip 5: [9, 2, 6]
+fold: 31415926
+[(5, "apple"), (3, "bob"), (4, "kiwi")]
+APPLE-BOB-KIWI

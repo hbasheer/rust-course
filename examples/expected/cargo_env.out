@@ -1,0 +1,5 @@
+package: std-examples
+version: 0.1.0
+binary: cargo_env
+built in debug mode
+log level: info

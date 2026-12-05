@@ -1,0 +1,6 @@
+inner scope ends
+drop b
+drop c
+main ends
+drop d
+drop a

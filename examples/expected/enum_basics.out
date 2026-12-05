@@ -1,0 +1,5 @@
+Circle { radius: 1.0 } area 3.14
+Rect(2.0, 3.0) area 6.00
+Empty area 0.00
+Banned as number: 9
+is banned: false

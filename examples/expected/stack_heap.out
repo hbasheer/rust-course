@@ -1,0 +1,9 @@
+i32: 4
+Point (inline fields): 16
+[u8; 100] (inline array): 100
+Box<[u8; 100]> (pointer): 8
+String / Vec<u8>: 24 / 24
+&str / &[u8] (fat pointers): 16 / 16
+HashMap / BTreeMap: 48 / 24
+&u8 / Option<&u8>: 8 / 8
+stack array [0, 0, 0, 0], heap vec len 5, boxed 7

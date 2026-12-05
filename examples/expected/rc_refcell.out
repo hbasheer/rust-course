@@ -1,0 +1,7 @@
+count 3, all see config config
+after drop: 2
+log ["start", "stop"], len 2
+hits 1
+leaf's parent: Some("root"), root has 1 child
+strong 1 weak 1
+try_borrow_mut while free: true

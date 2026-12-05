@@ -1,0 +1,490 @@
+[
+ {
+  "topic": "Introduction",
+  "label": "Introduction"
+ },
+ {
+  "topic": "Introduction",
+  "label": "What is Rust?"
+ },
+ {
+  "topic": "Introduction",
+  "label": "Why use Rust?"
+ },
+ {
+  "topic": "Introduction",
+  "label": "Installing Rust and Cargo"
+ },
+ {
+  "topic": "Introduction",
+  "label": "IDEs and Rust Toolchains"
+ },
+ {
+  "topic": "Introduction",
+  "label": "Rust REPL (Rust Playground)"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "Language Basics"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "Variables, DataTypes and Constants"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "Control Flow and Constructs"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "Functions and Method Syntax"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "Pattern Matching & Destructuring"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "Enums"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "Structs"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "Traits"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "Impl Blocks"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "Integers"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "Boolean"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "Floats"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "Character"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "Tuple"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "String"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "Array"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "Hashmap"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "Vector"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "Hashset"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "LinkedList"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "Stack"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "Queue"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "Binary Heap"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "Ownership Rules & Memory Safety"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "Borrowing, References and Slices"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "Deep Dive: Stack vs Heap"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "BTreeMap"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "BTreeSet"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "RC"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "Arc"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "Mutex"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "RwLock"
+ },
+ {
+  "topic": "Language Basics",
+  "label": "Channels"
+ },
+ {
+  "topic": "Error Handling",
+  "label": "Error Handling"
+ },
+ {
+  "topic": "Error Handling",
+  "label": "Option and Result Enumerations"
+ },
+ {
+  "topic": "Error Handling",
+  "label": "Propagating Errors and `?` Operator"
+ },
+ {
+  "topic": "Error Handling",
+  "label": "Custom Error Types and Traits"
+ },
+ {
+  "topic": "Modules & Crates",
+  "label": "Modules & Crates"
+ },
+ {
+  "topic": "Modules & Crates",
+  "label": "Code Organization & Namespacing"
+ },
+ {
+  "topic": "Modules & Crates",
+  "label": "Dependency Management with Cargo"
+ },
+ {
+  "topic": "Modules & Crates",
+  "label": "Publishing on Crates.io"
+ },
+ {
+  "topic": "Concurrency & Parallelism",
+  "label": "Concurrency & Parallelism"
+ },
+ {
+  "topic": "Concurrency & Parallelism",
+  "label": "Threads, Channels and Message Passing"
+ },
+ {
+  "topic": "Concurrency & Parallelism",
+  "label": "Atomic Operations & Memory Barriers"
+ },
+ {
+  "topic": "Concurrency & Parallelism",
+  "label": "Futures and Async/Await Paradigm"
+ },
+ {
+  "topic": "Testing",
+  "label": "Testing"
+ },
+ {
+  "topic": "Testing",
+  "label": "Unit & Integration Testing"
+ },
+ {
+  "topic": "Testing",
+  "label": "Mocking & Property Based Testing"
+ },
+ {
+  "topic": "Traits & Generics",
+  "label": "Traits & Generics"
+ },
+ {
+  "topic": "Traits & Generics",
+  "label": "Trait Definitions & Implementations"
+ },
+ {
+  "topic": "Traits & Generics",
+  "label": "Trait Bounds and Associated Types"
+ },
+ {
+  "topic": "Traits & Generics",
+  "label": "Generics & Type-Level Programming"
+ },
+ {
+  "topic": "Lifetimes & Borrow Checker",
+  "label": "Lifetimes & Borrow Checker"
+ },
+ {
+  "topic": "Lifetimes & Borrow Checker",
+  "label": "Explicit Lifetime Annotations"
+ },
+ {
+  "topic": "Lifetimes & Borrow Checker",
+  "label": "Lifetime Elision Rules"
+ },
+ {
+  "topic": "Lifetimes & Borrow Checker",
+  "label": "Covariant & Contravariant Lifetimes"
+ },
+ {
+  "topic": "Macros & Metaprogramming",
+  "label": "Macros & Metaprogramming"
+ },
+ {
+  "topic": "Macros & Metaprogramming",
+  "label": "Declarative Macros with macro_rules!"
+ },
+ {
+  "topic": "Macros & Metaprogramming",
+  "label": "Procedural Macros & Custom Derive"
+ },
+ {
+  "topic": "Macros & Metaprogramming",
+  "label": "Domain Specific Languages (DSLs)"
+ },
+ {
+  "topic": "Web Development",
+  "label": "Web Development"
+ },
+ {
+  "topic": "Web Development",
+  "label": "Axum"
+ },
+ {
+  "topic": "Web Development",
+  "label": "Actix"
+ },
+ {
+  "topic": "Web Development",
+  "label": "Leptos"
+ },
+ {
+  "topic": "Web Development",
+  "label": "Loco"
+ },
+ {
+  "topic": "Web Development",
+  "label": "Rocket"
+ },
+ {
+  "topic": "Asynchronous Programming",
+  "label": "Asynchronous Programming"
+ },
+ {
+  "topic": "Asynchronous Programming",
+  "label": "Tokio"
+ },
+ {
+  "topic": "Asynchronous Programming",
+  "label": "async-std"
+ },
+ {
+  "topic": "Asynchronous Programming",
+  "label": "smol"
+ },
+ {
+  "topic": "Networking",
+  "label": "Networking"
+ },
+ {
+  "topic": "Networking",
+  "label": "reqwest"
+ },
+ {
+  "topic": "Networking",
+  "label": "hyper"
+ },
+ {
+  "topic": "Networking",
+  "label": "quinn"
+ },
+ {
+  "topic": "Serialization / Deserialization",
+  "label": "Serialization / Deserialization"
+ },
+ {
+  "topic": "Serialization / Deserialization",
+  "label": "Serde"
+ },
+ {
+  "topic": "Serialization / Deserialization",
+  "label": "json-rust"
+ },
+ {
+  "topic": "Serialization / Deserialization",
+  "label": "toml-rust"
+ },
+ {
+  "topic": "Database and ORM",
+  "label": "Database and ORM"
+ },
+ {
+  "topic": "Database and ORM",
+  "label": "Diesel"
+ },
+ {
+  "topic": "Database and ORM",
+  "label": "sqlx"
+ },
+ {
+  "topic": "Database and ORM",
+  "label": "rusqlite"
+ },
+ {
+  "topic": "Cryptography",
+  "label": "Cryptography"
+ },
+ {
+  "topic": "Cryptography",
+  "label": "rust-crypto"
+ },
+ {
+  "topic": "Cryptography",
+  "label": "sodiumoxide"
+ },
+ {
+  "topic": "Cryptography",
+  "label": "ring"
+ },
+ {
+  "topic": "CLI Utilities",
+  "label": "CLI Utilities"
+ },
+ {
+  "topic": "CLI Utilities",
+  "label": "clap"
+ },
+ {
+  "topic": "CLI Utilities",
+  "label": "structopt"
+ },
+ {
+  "topic": "CLI Utilities",
+  "label": "termion"
+ },
+ {
+  "topic": "Game Development",
+  "label": "Game Development"
+ },
+ {
+  "topic": "Game Development",
+  "label": "bevy"
+ },
+ {
+  "topic": "Game Development",
+  "label": "fyrox"
+ },
+ {
+  "topic": "Game Development",
+  "label": "ggez"
+ },
+ {
+  "topic": "Game Development",
+  "label": "macroquad"
+ },
+ {
+  "topic": "Game Development",
+  "label": "wgpu-rs"
+ },
+ {
+  "topic": "GUI Development",
+  "label": "GUI Development"
+ },
+ {
+  "topic": "GUI Development",
+  "label": "tauri"
+ },
+ {
+  "topic": "GUI Development",
+  "label": "gtk-rs"
+ },
+ {
+  "topic": "GUI Development",
+  "label": "Iced"
+ },
+ {
+  "topic": "Embedded and Systems",
+  "label": "Embedded and Systems"
+ },
+ {
+  "topic": "Embedded and Systems",
+  "label": "embedded-hal"
+ },
+ {
+  "topic": "Embedded and Systems",
+  "label": "rppal"
+ },
+ {
+  "topic": "Embedded and Systems",
+  "label": "nrf-hal"
+ },
+ {
+  "topic": "WebAssembly (WASM)",
+  "label": "WebAssembly (WASM)"
+ },
+ {
+  "topic": "WebAssembly (WASM)",
+  "label": "wasm-bindgen"
+ },
+ {
+  "topic": "WebAssembly (WASM)",
+  "label": "wasm-pack"
+ },
+ {
+  "topic": "WebAssembly (WASM)",
+  "label": "wasmer"
+ },
+ {
+  "topic": "Debugging",
+  "label": "Debugging"
+ },
+ {
+  "topic": "Debugging",
+  "label": "rust-gdb"
+ },
+ {
+  "topic": "Debugging",
+  "label": "rust-lldb"
+ },
+ {
+  "topic": "Documenting with `rustdoc`",
+  "label": "Documenting with `rustdoc`"
+ },
+ {
+  "topic": "Performance and Profiling",
+  "label": "Performance and Profiling"
+ },
+ {
+  "topic": "Performance and Profiling",
+  "label": "Criterion.rs"
+ },
+ {
+  "topic": "Performance and Profiling",
+  "label": "Box"
+ },
+ {
+  "topic": "Performance and Profiling",
+  "label": "GPUI"
+ }
+]

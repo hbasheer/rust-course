@@ -1,0 +1,123 @@
+topic	label
+Introduction	Introduction
+Introduction	What is Rust?
+Introduction	Why use Rust?
+Introduction	Installing Rust and Cargo
+Introduction	IDEs and Rust Toolchains
+Introduction	Rust REPL (Rust Playground)
+Language Basics	Language Basics
+Language Basics	Variables, DataTypes and Constants
+Language Basics	Control Flow and Constructs
+Language Basics	Functions and Method Syntax
+Language Basics	Pattern Matching & Destructuring
+Language Basics	Enums
+Language Basics	Structs
+Language Basics	Traits
+Language Basics	Impl Blocks
+Language Basics	Integers
+Language Basics	Boolean
+Language Basics	Floats
+Language Basics	Character
+Language Basics	Tuple
+Language Basics	String
+Language Basics	Array
+Language Basics	Hashmap
+Language Basics	Vector
+Language Basics	Hashset
+Language Basics	LinkedList
+Language Basics	Stack
+Language Basics	Queue
+Language Basics	Binary Heap
+Language Basics	Ownership Rules & Memory Safety
+Language Basics	Borrowing, References and Slices
+Language Basics	Deep Dive: Stack vs Heap
+Language Basics	BTreeMap
+Language Basics	BTreeSet
+Language Basics	RC
+Language Basics	Arc
+Language Basics	Mutex
+Language Basics	RwLock
+Language Basics	Channels
+Error Handling	Error Handling
+Error Handling	Option and Result Enumerations
+Error Handling	Propagating Errors and `?` Operator
+Error Handling	Custom Error Types and Traits
+Modules & Crates	Modules & Crates
+Modules & Crates	Code Organization & Namespacing
+Modules & Crates	Dependency Management with Cargo
+Modules & Crates	Publishing on Crates.io
+Concurrency & Parallelism	Concurrency & Parallelism
+Concurrency & Parallelism	Threads, Channels and Message Passing
+Concurrency & Parallelism	Atomic Operations & Memory Barriers
+Concurrency & Parallelism	Futures and Async/Await Paradigm
+Testing	Testing
+Testing	Unit & Integration Testing
+Testing	Mocking & Property Based Testing
+Traits & Generics	Traits & Generics
+Traits & Generics	Trait Definitions & Implementations
+Traits & Generics	Trait Bounds and Associated Types
+Traits & Generics	Generics & Type-Level Programming
+Lifetimes & Borrow Checker	Lifetimes & Borrow Checker
+Lifetimes & Borrow Checker	Explicit Lifetime Annotations
+Lifetimes & Borrow Checker	Lifetime Elision Rules
+Lifetimes & Borrow Checker	Covariant & Contravariant Lifetimes
+Macros & Metaprogramming	Macros & Metaprogramming
+Macros & Metaprogramming	Declarative Macros with macro_rules!
+Macros & Metaprogramming	Procedural Macros & Custom Derive
+Macros & Metaprogramming	Domain Specific Languages (DSLs)
+Web Development	Web Development
+Web Development	Axum
+Web Development	Actix
+Web Development	Leptos
+Web Development	Loco
+Web Development	Rocket
+Asynchronous Programming	Asynchronous Programming
+Asynchronous Programming	Tokio
+Asynchronous Programming	async-std
+Asynchronous Programming	smol
+Networking	Networking
+Networking	reqwest
+Networking	hyper
+Networking	quinn
+Serialization / Deserialization	Serialization / Deserialization
+Serialization / Deserialization	Serde
+Serialization / Deserialization	json-rust
+Serialization / Deserialization	toml-rust
+Database and ORM	Database and ORM
+Database and ORM	Diesel
+Database and ORM	sqlx
+Database and ORM	rusqlite
+Cryptography	Cryptography
+Cryptography	rust-crypto
+Cryptography	sodiumoxide
+Cryptography	ring
+CLI Utilities	CLI Utilities
+CLI Utilities	clap
+CLI Utilities	structopt
+CLI Utilities	termion
+Game Development	Game Development
+Game Development	bevy
+Game Development	fyrox
+Game Development	ggez
+Game Development	macroquad
+Game Development	wgpu-rs
+GUI Development	GUI Development
+GUI Development	tauri
+GUI Development	gtk-rs
+GUI Development	Iced
+Embedded and Systems	Embedded and Systems
+Embedded and Systems	embedded-hal
+Embedded and Systems	rppal
+Embedded and Systems	nrf-hal
+WebAssembly (WASM)	WebAssembly (WASM)
+WebAssembly (WASM)	wasm-bindgen
+WebAssembly (WASM)	wasm-pack
+WebAssembly (WASM)	wasmer
+Debugging	Debugging
+Debugging	rust-gdb
+Debugging	rust-lldb
+Documenting with `rustdoc`	Documenting with `rustdoc`
+Performance and Profiling	Performance and Profiling
+Performance and Profiling	Criterion.rs
+Performance and Profiling	Box
+Performance and Profiling	GPUI

@@ -1,0 +1,7 @@
+peek Some(3)
+3 2 1 (last in, first out)
+["first", "a", "b"] front Some("first") back Some("b")
+first a b (first in, first out)
+last three: [3, 4, 5]
+rotated: [4, 5, 3], index 0 = 4
+[1, 2, 3, 4]

@@ -1,0 +1,6 @@
+a done
+b done, c done
+task done
+select: fast done
+timeout: true
+joinset finished jobs [0, 1, 2]

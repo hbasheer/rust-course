@@ -1,0 +1,6 @@
+counter = 8000
+reader 0 sees v1
+reader 1 sees v1
+reader 2 sees v1
+now v1-updated
+[1, 2, 3], strong count of counter 1

@@ -1,0 +1,6 @@
+ana: 90
+bo: 85
+cy: 70
+first Some(("ana", 90)) last Some(("cy", 70))
+[(2018, "2018 edition"), (2021, "2021 edition")]
+{2: ["hi", "go"], 3: ["zig"], 4: ["rust", "java"]}

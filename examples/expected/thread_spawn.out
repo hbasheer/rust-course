@@ -1,0 +1,5 @@
+joined: 42
+lengths [5, 4, 5]
+after scope [10, 20, 30, 5, 6, 7]
+named: Some("worker-1")
+cores available: true

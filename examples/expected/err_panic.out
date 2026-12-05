@@ -1,0 +1,3 @@
+caught a panic: true
+get instead of indexing: None
+handled error instead of unwrap: invalid digit found in string

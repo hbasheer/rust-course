@@ -1,0 +1,15 @@
+[
+ { "id": "start", "title": "Start" },
+ { "id": "language", "title": "Language basics" },
+ { "id": "collections", "title": "Collections" },
+ { "id": "ownership", "title": "Ownership and lifetimes" },
+ { "id": "errors", "title": "Errors" },
+ { "id": "traits", "title": "Traits and generics" },
+ { "id": "concurrency", "title": "Smart pointers and concurrency" },
+ { "id": "cargo", "title": "Modules and Cargo" },
+ { "id": "macros", "title": "Macros" },
+ { "id": "tooling", "title": "Testing, docs and tooling" },
+ { "id": "libraries", "title": "Libraries" },
+ { "id": "extra", "title": "More libraries" },
+ { "id": "internals", "title": "How it works" }
+]

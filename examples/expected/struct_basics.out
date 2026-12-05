@@ -1,0 +1,10 @@
+ana ana@example.com 3
+User { name: "", email: "", active: false, logins: 0 }
+equal: false
+User {
+    name: "ana",
+    email: "ana@example.com",
+    active: true,
+    logins: 3,
+}
+12.5 m
