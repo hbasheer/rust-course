@@ -4,6 +4,8 @@ Short reference pages for the Rust language, its main libraries and frameworks, 
 
 The topics follow [roadmap.sh/rust](https://roadmap.sh/rust).
 
+Live site: https://rust-cheatsheets.vercel.app
+
 ## Run the site
 
 ```sh
