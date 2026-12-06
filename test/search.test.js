@@ -33,4 +33,4 @@ test('the real pages do not index highlighter markup', async () => {
   const index = buildSearchIndex(real);
   for (const noise of ['shiki', 'd73a49', 'f97583', '6f42c1']) expect(search(index, noise)).toEqual([]); // class name and theme colours from the highlighter
   expect(search(index, 'char_indices').map((r) => r.slug)).toEqual(['strings']);
-});
+}, 30_000); // builds every page with the highlighter, slow while other test files run in parallel

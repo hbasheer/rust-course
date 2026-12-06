@@ -1,0 +1,10 @@
+10	    let subtotal: u32 = cart.items.iter().sum();
+$1 = gdb_demo::Cart {owner: "ana", items: Vec(size=3) = {450, 1299, 300}, coupon: core::option::Option<&str>::Some("WELCOME")}
+$2 = Vec(size=3) = {450, 1299, 300}
+$3 = core::option::Option<&str>::Some("WELCOME")
+11	    let discount = if cart.coupon.is_some() { subtotal / 10 } else { 0 };
+12	    subtotal - discount
+discount = 204
+subtotal = 2049
+25	    let total = dbg!(checkout(&cart)); // dbg! prints file, line, expression and value to stderr, then returns it
+Value returned is $4 = 1845

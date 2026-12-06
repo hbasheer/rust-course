@@ -1,0 +1,14 @@
+[package]
+name = "testing-demo"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dev-dependencies]
+mockall = "=0.15.0"
+proptest = "=1.12.0"
+criterion = "=0.8.2"
+
+[[bench]]
+name = "cart"
+harness = false # criterion brings its own main

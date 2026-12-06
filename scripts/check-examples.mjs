@@ -75,7 +75,8 @@ function innerScript(entries) {
       const bin = e.bin ? ` --bin ${sh(e.bin)}` : '';
       const args = e.args?.length ? ` -- ${e.args.map(sh).join(' ')}` : '';
       const env = e.postgres ? '' : 'env -u DATABASE_URL ';
-      lines.push(`(cd ${sh(crate)} && ${env}timeout 300 cargo run -q${bin}${args}) > ${out}.stdout 2> ${out}.stderr; echo $? > ${out}.code`);
+      const command = e.script ? `bash -c ${sh(e.script)}` : `cargo run -q${bin}${args}`;
+      lines.push(`(cd ${sh(crate)} && ${env}timeout 300 ${command}) > ${out}.stdout 2> ${out}.stderr; echo $? > ${out}.code`);
     } else if (!crate && e.level === 'run') {
       lines.push(`timeout 120 /cache/target/debug/${basename(e.file, '.rs')} > ${out}.stdout 2> ${out}.stderr; echo $? > ${out}.code`);
     }

@@ -1,0 +1,13 @@
+total 1845 for ana
+Cart {
+    owner: "ana",
+    items: [
+        450,
+        1299,
+        300,
+    ],
+    coupon: Some(
+        "WELCOME",
+    ),
+}
+called from line 28

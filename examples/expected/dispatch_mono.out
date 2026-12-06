@@ -1,0 +1,7 @@
+42 is a i32
+2.5 is a f64
+text is a &str
+woof meow
+["woof", "meow"]
+&Dog: 8 bytes, &dyn Speak: 16 bytes (data pointer + vtable pointer)
+fn pointer got 7 (8 bytes)

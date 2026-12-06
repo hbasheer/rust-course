@@ -44,7 +44,7 @@ summary: Sharing data between threads safely.
 
 ## Under the hood
 
-`Arc` uses atomic increments and decrements, slightly slower than `Rc`. `Mutex` in std is a futex-based lock on Linux. If a thread panics while holding the lock, the mutex becomes poisoned and `lock()` returns `Err`; `unwrap()` passes that panic along, which is usually what you want. Thread safety is tracked by the `Send` and `Sync` traits: `Send` types may move to another thread, `Sync` types may be shared between threads by reference.
+`Arc` uses atomic increments and decrements, slightly slower than `Rc`. `Mutex` in std is a futex-based lock on Linux. If a thread panics while holding the lock, the mutex becomes poisoned and `lock()` returns `Err`; `unwrap()` passes that panic along, which is usually what you want. Thread safety is tracked by the `Send` and `Sync` traits, see [Send and Sync](#/send-sync).
 
 ## Links
 

@@ -1,0 +1,9 @@
+version at 0
+flags at 2 (1 byte of padding before it)
+length at 4
+id at 8
+Header size 16
+Status as a byte: 9, size 1
+UserId size 8
+little-endian bytes: [0d, 0c, 0b, 0a]
+big-endian bytes: [0a, 0b, 0c, 0d]

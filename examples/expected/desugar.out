@@ -1,0 +1,10 @@
+Point { x: 1, y: 2 } / Point {
+    x: 1,
+    y: 2,
+}
+10 20 (for loop)
+10 20 (desugared)
+Ok(42) Ok(42)
+true
+hi ana == hi ana: true
+closure: 7

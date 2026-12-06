@@ -1,0 +1,12 @@
+u8 1 u32 4 u64 8 u128 16
+align of u64: 8
+Padded (Rust layout): 8
+PaddedC (repr(C)): 12
+Shape (tag + largest variant): 24
+Marker and (): 0 0
+Vec<Marker> stores nothing per item: 24
+Option<u32>: 8 but Option<NonZeroU32>: 4
+Option<Box<u8>> uses null as None: 8
+&[u8] and &str: 16 16
+Box<dyn Fn()>: 16
+char: 4, bool: 1

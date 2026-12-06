@@ -5,7 +5,7 @@ import { playgroundUrl } from './playground.js';
 const BADGES = { run: 'run and checked', compile: 'compiles', unchecked: 'not checked' };
 const DIRECTIVE = /<p>\{\{example ([\w-]+)\}\}<\/p>\n?/g;
 
-const LANGUAGES = { rs: 'rust', sql: 'sql', toml: 'toml', yaml: 'yaml' };
+const LANGUAGES = { rs: 'rust', sql: 'sql', toml: 'toml', yaml: 'yaml', sh: 'bash' };
 const languageOf = (file) => LANGUAGES[file.split('.').pop()] ?? 'text';
 
 const escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

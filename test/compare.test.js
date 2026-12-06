@@ -24,3 +24,8 @@ test('a sample pattern must match the whole output', () => {
   expect(compareOutput('', "thread 'main' panicked\ntook 5ms", 'took \\d+ms').ok).toBe(false);
   expect(compareOutput('', 'a\nb', 'a.b').ok).toBe(true);
 });
+
+test('a sample pattern from escaped cargo test output compiles and tolerates timings', () => {
+  const pattern = 'test result: ok\\. 1 passed; finished in [0-9.]+s';
+  expect(compareOutput('', 'test result: ok. 1 passed; finished in 0.42s', pattern).ok).toBe(true);
+});

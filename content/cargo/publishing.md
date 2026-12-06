@@ -52,7 +52,7 @@ Breaking changes include adding a required field to a public struct with public 
 
 ## Documentation
 
-Doc comments (`///` on items, `//!` at the top of a module) become the docs on docs.rs, which builds every published version automatically. Code blocks inside doc comments run as tests with `cargo test`.
+Doc comments (`///` on items, `//!` at the top of a module) become the docs on docs.rs, which builds every published version automatically. Code blocks inside doc comments run as tests with `cargo test`, see [rustdoc](#/rustdoc) and [testing](#/testing).
 
 ## Coming from Ruby or JavaScript
 

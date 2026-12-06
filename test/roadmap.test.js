@@ -18,3 +18,8 @@ test('every roadmap label a page names exists in the roadmap', () => {
   });
   expect(unknown).toEqual([]);
 });
+
+test('every roadmap item is covered by at least one page', () => {
+  const used = new Set(pages.flatMap((f) => parseFrontmatter(readFileSync(`${contentDir}/${f}`, 'utf8')).data.roadmap ?? []));
+  expect(roadmap.map((r) => r.label).filter((l) => !used.has(l))).toEqual([]);
+});
